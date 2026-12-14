@@ -1,0 +1,11 @@
+{
+  "conclusion": "failure",
+  "createdAt": "2026-12-14T16:12:14Z",
+  "databaseId": 49331627351,
+  "event": "push",
+  "headBranch": "exercise/vulnerabilities",
+  "headSha": "b2b81b59590b0ee9b54067346a32460b68e15f87",
+  "updatedAt": "2026-12-14T16:13:14Z",
+  "url": "https://github.com/markov404/mentor-pipeline-lab/actions/runs/49331627351",
+  "workflowName": "ci"
+}

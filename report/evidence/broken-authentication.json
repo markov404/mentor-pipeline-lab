@@ -1,0 +1,11 @@
+{
+  "conclusion": "failure",
+  "createdAt": "2026-12-14T16:16:10Z",
+  "databaseId": 49332494499,
+  "event": "push",
+  "headBranch": "exercise/broken-pipeline",
+  "headSha": "3e7193e082329bc46509dfd66c69fc2f4d4d88ef",
+  "updatedAt": "2026-12-14T16:16:54Z",
+  "url": "https://github.com/markov404/mentor-pipeline-lab/actions/runs/49332494499",
+  "workflowName": ".github/workflows/broken.yml"
+}

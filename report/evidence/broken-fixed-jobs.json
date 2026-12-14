@@ -1,0 +1,221 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 151807252985,
+      "run_id": 49333063712,
+      "workflow_name": "ci",
+      "head_branch": "exercise/broken-pipeline",
+      "run_url": "https://api.github.com/repos/markov404/mentor-pipeline-lab/actions/runs/49333063712",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWTP17s8AAAAjWGrZ-Q",
+      "head_sha": "64827c22413a68177029933cf4d753fee44b2e80",
+      "url": "https://api.github.com/repos/markov404/mentor-pipeline-lab/actions/jobs/151807252985",
+      "html_url": "https://github.com/markov404/mentor-pipeline-lab/actions/runs/49333063712/job/151807252985",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-14T16:18:47Z",
+      "started_at": "2026-12-14T16:18:49Z",
+      "completed_at": "2026-12-14T16:19:00Z",
+      "name": "lint-test",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-14T16:18:50Z",
+          "completed_at": "2026-12-14T16:18:50Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-14T16:18:50Z",
+          "completed_at": "2026-12-14T16:18:53Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-14T16:18:53Z",
+          "completed_at": "2026-12-14T16:18:53Z"
+        },
+        {
+          "name": "Run pip install -r app/requirements-dev.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-14T16:18:53Z",
+          "completed_at": "2026-12-14T16:18:57Z"
+        },
+        {
+          "name": "Run ruff check app",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-14T16:18:57Z",
+          "completed_at": "2026-12-14T16:18:57Z"
+        },
+        {
+          "name": "Run pytest app/tests -v",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-14T16:18:57Z",
+          "completed_at": "2026-12-14T16:18:57Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-14T16:18:57Z",
+          "completed_at": "2026-12-14T16:18:57Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-14T16:18:57Z",
+          "completed_at": "2026-12-14T16:18:57Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-14T16:18:57Z",
+          "completed_at": "2026-12-14T16:18:57Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/markov404/mentor-pipeline-lab/check-runs/151807252985",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000117,
+      "runner_name": "GitHub Actions 1000000117",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 151807429596,
+      "run_id": 49333063712,
+      "workflow_name": "ci",
+      "head_branch": "exercise/broken-pipeline",
+      "run_url": "https://api.github.com/repos/markov404/mentor-pipeline-lab/actions/runs/49333063712",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWTP17s8AAAAjWG2L3A",
+      "head_sha": "64827c22413a68177029933cf4d753fee44b2e80",
+      "url": "https://api.github.com/repos/markov404/mentor-pipeline-lab/actions/jobs/151807429596",
+      "html_url": "https://github.com/markov404/mentor-pipeline-lab/actions/runs/49333063712/job/151807429596",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-14T16:19:00Z",
+      "started_at": "2026-12-14T16:19:02Z",
+      "completed_at": "2026-12-14T16:19:47Z",
+      "name": "docker",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-14T16:19:03Z",
+          "completed_at": "2026-12-14T16:19:06Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-14T16:19:06Z",
+          "completed_at": "2026-12-14T16:19:07Z"
+        },
+        {
+          "name": "Build image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-14T16:19:07Z",
+          "completed_at": "2026-12-14T16:19:23Z"
+        },
+        {
+          "name": "Scan image with Trivy",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-14T16:19:23Z",
+          "completed_at": "2026-12-14T16:19:30Z"
+        },
+        {
+          "name": "Run docker/login-action@v3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-14T16:19:30Z",
+          "completed_at": "2026-12-14T16:19:31Z"
+        },
+        {
+          "name": "Push image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-14T16:19:31Z",
+          "completed_at": "2026-12-14T16:19:43Z"
+        },
+        {
+          "name": "Post Push image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-14T16:19:43Z",
+          "completed_at": "2026-12-14T16:19:44Z"
+        },
+        {
+          "name": "Post Run docker/login-action@v3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-14T16:19:44Z",
+          "completed_at": "2026-12-14T16:19:44Z"
+        },
+        {
+          "name": "Post Scan image with Trivy",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-14T16:19:44Z",
+          "completed_at": "2026-12-14T16:19:45Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-14T16:19:45Z",
+          "completed_at": "2026-12-14T16:19:45Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-14T16:19:45Z",
+          "completed_at": "2026-12-14T16:19:45Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/markov404/mentor-pipeline-lab/check-runs/151807429596",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000118,
+      "runner_name": "GitHub Actions 1000000118",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

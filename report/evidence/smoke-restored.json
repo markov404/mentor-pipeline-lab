@@ -1,0 +1,11 @@
+{
+  "conclusion": "success",
+  "createdAt": "2026-12-14T16:16:15Z",
+  "databaseId": 49332509214,
+  "event": "push",
+  "headBranch": "exercise/smoke-failure",
+  "headSha": "05286d9fa7154f204d095cb963cb8e66e831aac9",
+  "updatedAt": "2026-12-14T16:17:44Z",
+  "url": "https://github.com/markov404/mentor-pipeline-lab/actions/runs/49332509214",
+  "workflowName": "ci"
+}

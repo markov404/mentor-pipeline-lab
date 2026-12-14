@@ -1,0 +1,376 @@
+lint-test	Set up job	﻿2026-12-14T16:14:29.0279673Z Current runner version: '2.338.2'
+lint-test	Set up job	2026-12-14T16:14:29.0307676Z ##[group]Runner Image Provisioner
+lint-test	Set up job	2026-12-14T16:14:29.0308548Z Hosted Compute Agent
+lint-test	Set up job	2026-12-14T16:14:29.0309267Z Version: 20261111.635
+lint-test	Set up job	2026-12-14T16:14:29.0309994Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+lint-test	Set up job	2026-12-14T16:14:29.0310843Z Build Date: 2026-11-11T01:49:01Z
+lint-test	Set up job	2026-12-14T16:14:29.0311564Z Worker ID: {d06455b4-ef1d-461c-a8a9-06340481b287}
+lint-test	Set up job	2026-12-14T16:14:29.0312440Z Region: centralus
+lint-test	Set up job	2026-12-14T16:14:29.0313092Z Cloud: Azure
+lint-test	Set up job	2026-12-14T16:14:29.0313646Z ##[endgroup]
+lint-test	Set up job	2026-12-14T16:14:29.0315543Z ##[group]Operating System
+lint-test	Set up job	2026-12-14T16:14:29.0316259Z Ubuntu
+lint-test	Set up job	2026-12-14T16:14:29.0316785Z 26.04.1
+lint-test	Set up job	2026-12-14T16:14:29.0317355Z LTS
+lint-test	Set up job	2026-12-14T16:14:29.0317907Z ##[endgroup]
+lint-test	Set up job	2026-12-14T16:14:29.0318541Z ##[group]Runner Image
+lint-test	Set up job	2026-12-14T16:14:29.0319180Z Image: ubuntu-26.04
+lint-test	Set up job	2026-12-14T16:14:29.0319750Z Version: 20261129.15.1
+lint-test	Set up job	2026-12-14T16:14:29.0320879Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+lint-test	Set up job	2026-12-14T16:14:29.0323132Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+lint-test	Set up job	2026-12-14T16:14:29.0324170Z ##[endgroup]
+lint-test	Set up job	2026-12-14T16:14:29.0325891Z ##[group]GITHUB_TOKEN Permissions
+lint-test	Set up job	2026-12-14T16:14:29.0328199Z Contents: read
+lint-test	Set up job	2026-12-14T16:14:29.0328960Z Metadata: read
+lint-test	Set up job	2026-12-14T16:14:29.0329575Z Packages: write
+lint-test	Set up job	2026-12-14T16:14:29.0330149Z ##[endgroup]
+lint-test	Set up job	2026-12-14T16:14:29.0333239Z Secret source: Actions
+lint-test	Set up job	2026-12-14T16:14:29.0334303Z Cache mode: write
+lint-test	Set up job	2026-12-14T16:14:29.0335334Z Prepare workflow directory
+lint-test	Set up job	2026-12-14T16:14:29.0899413Z Prepare all required actions
+lint-test	Set up job	2026-12-14T16:14:29.0971340Z Getting action download info
+lint-test	Set up job	2026-12-14T16:14:29.4346692Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+lint-test	Set up job	2026-12-14T16:14:29.5955788Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+lint-test	Set up job	2026-12-14T16:14:29.8024615Z Complete job name: lint-test
+lint-test	Run actions/checkout@v4	﻿2026-12-14T16:14:29.8836146Z ##[group]Run actions/checkout@v4
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:29.8837224Z with:
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:29.8837741Z   repository: markov404/mentor-pipeline-lab
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:29.8841488Z   token: ***
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:29.8841947Z   ssh-strict: true
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:29.8842653Z   ssh-user: git
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:29.8843114Z   persist-credentials: true
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:29.8843612Z   clean: true
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:29.8844063Z   sparse-checkout-cone-mode: true
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:29.8844587Z   fetch-depth: 1
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:29.8845022Z   fetch-tags: false
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:29.8845469Z   show-progress: true
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:29.8845925Z   lfs: false
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:29.8846337Z   submodules: false
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:29.8846788Z   set-safe-directory: true
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:29.8847300Z   allow-unsafe-pr-checkout: false
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:29.8848121Z env:
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:29.8848555Z   IMAGE: ghcr.io/markov404/DEMO-APP
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:29.8849085Z ##[endgroup]
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3179384Z Syncing repository: markov404/mentor-pipeline-lab
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3182446Z ##[group]Getting Git version info
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3183371Z Working directory is '/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab'
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3185066Z [command]/usr/bin/git version
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3202562Z git version 2.56.1
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3233508Z ##[endgroup]
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3243680Z Temporarily overriding HOME='/home/runner/work/_temp/406b3a46-9087-4bf2-8fc7-7691e770184d' before making global git config changes
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3245259Z Adding repository directory to the temporary git global config as a safe directory
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3247217Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3327149Z Deleting the contents of '/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab'
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3330960Z ##[group]Initializing the repository
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3336709Z [command]/usr/bin/git init /home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3453845Z hint: Using 'master' as the name for the initial branch. This default branch name
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3455582Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3456600Z hint: to use in all of your new repositories, which will suppress this warning,
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3457358Z hint: call:
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3457783Z hint:
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3458546Z hint: 	git config --global init.defaultBranch <name>
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3459439Z hint:
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3460075Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3461021Z hint: 'development'. The just-created branch can be renamed via this command:
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3461778Z hint:
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3462631Z hint: 	git branch -m <name>
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3463453Z hint:
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3464132Z hint: Disable this message with "git config set advice.defaultBranchName false"
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3470759Z Initialized empty Git repository in /home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.git/
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3484675Z [command]/usr/bin/git remote add origin https://github.com/markov404/mentor-pipeline-lab
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3554527Z ##[endgroup]
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3555894Z ##[group]Disabling automatic garbage collection
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3559555Z [command]/usr/bin/git config --local gc.auto 0
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3605362Z ##[endgroup]
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3606216Z ##[group]Setting up auth
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3615353Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.3658875Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.4219696Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.4263167Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.4554932Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.4596503Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.4874806Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.4917493Z ##[endgroup]
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.4918504Z ##[group]Fetching the repository
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.4927699Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +58aa3a9a4e777a303118eb025924ea2343f3ae2c:refs/remotes/origin/exercise/broken-pipeline
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.8015976Z From https://github.com/markov404/mentor-pipeline-lab
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.8018482Z  * [new ref]         58aa3a9a4e777a303118eb025924ea2343f3ae2c -> origin/exercise/broken-pipeline
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.8024777Z ##[endgroup]
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.8026296Z ##[group]Determining the checkout info
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.8028288Z ##[endgroup]
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.8032686Z [command]/usr/bin/git sparse-checkout disable
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.8093549Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.8127633Z ##[group]Checking out the ref
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.8132723Z [command]/usr/bin/git checkout --progress --force -B exercise/broken-pipeline refs/remotes/origin/exercise/broken-pipeline
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.8247309Z Switched to a new branch 'exercise/broken-pipeline'
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.8253449Z branch 'exercise/broken-pipeline' set up to track 'origin/exercise/broken-pipeline'.
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.8259021Z ##[endgroup]
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.8306840Z [command]/usr/bin/git log -1 --format=%H
+lint-test	Run actions/checkout@v4	2026-12-14T16:14:30.8332176Z 58aa3a9a4e777a303118eb025924ea2343f3ae2c
+lint-test	Run actions/setup-python@v5	﻿2026-12-14T16:14:30.8703915Z ##[group]Run actions/setup-python@v5
+lint-test	Run actions/setup-python@v5	2026-12-14T16:14:30.8705366Z with:
+lint-test	Run actions/setup-python@v5	2026-12-14T16:14:30.8706220Z   python-version: 3.12
+lint-test	Run actions/setup-python@v5	2026-12-14T16:14:30.8707193Z   check-latest: false
+lint-test	Run actions/setup-python@v5	2026-12-14T16:14:30.8717171Z   token: ***
+lint-test	Run actions/setup-python@v5	2026-12-14T16:14:30.8718089Z   update-environment: true
+lint-test	Run actions/setup-python@v5	2026-12-14T16:14:30.8719151Z   allow-prereleases: false
+lint-test	Run actions/setup-python@v5	2026-12-14T16:14:30.8720175Z   freethreaded: false
+lint-test	Run actions/setup-python@v5	2026-12-14T16:14:30.8721087Z env:
+lint-test	Run actions/setup-python@v5	2026-12-14T16:14:30.8721923Z   IMAGE: ghcr.io/markov404/DEMO-APP
+lint-test	Run actions/setup-python@v5	2026-12-14T16:14:30.8723152Z ##[endgroup]
+lint-test	Run actions/setup-python@v5	2026-12-14T16:14:31.0163990Z ##[group]Installed versions
+lint-test	Run actions/setup-python@v5	2026-12-14T16:14:31.0304813Z (node:2393) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+lint-test	Run actions/setup-python@v5	2026-12-14T16:14:31.0308876Z (Use `node --trace-deprecation ...` to show where the warning was created)
+lint-test	Run actions/setup-python@v5	2026-12-14T16:14:31.0311964Z Successfully set up CPython (3.12.16)
+lint-test	Run actions/setup-python@v5	2026-12-14T16:14:31.0315038Z ##[endgroup]
+lint-test	Run pip install -r app/requirements-dev.txt	﻿2026-12-14T16:14:31.0531622Z ##[group]Run pip install -r app/requirements-dev.txt
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:31.0534312Z [36;1mpip install -r app/requirements-dev.txt[0m
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:31.0600646Z shell: /usr/bin/bash -e {0}
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:31.0601646Z env:
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:31.0684083Z   IMAGE: ghcr.io/markov404/DEMO-APP
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:31.0686326Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:31.0689185Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:31.0692748Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:31.0695264Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:31.0697898Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:31.0700607Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:31.0703218Z ##[endgroup]
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:31.9601462Z Collecting flask==3.1.3 (from -r /home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/app/requirements.txt (line 1))
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.0201912Z   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.0611445Z Collecting pytest==8.3.3 (from -r app/requirements-dev.txt (line 2))
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.0775133Z   Downloading pytest-8.3.3-py3-none-any.whl.metadata (7.5 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.4433273Z Collecting ruff==0.6.9 (from -r app/requirements-dev.txt (line 3))
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.4597728Z   Downloading ruff-0.6.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (25 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.4840424Z Collecting blinker>=1.9.0 (from flask==3.1.3->-r /home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/app/requirements.txt (line 1))
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.5002724Z   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.5254650Z Collecting click>=8.1.3 (from flask==3.1.3->-r /home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/app/requirements.txt (line 1))
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.5418715Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.5604905Z Collecting itsdangerous>=2.2.0 (from flask==3.1.3->-r /home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/app/requirements.txt (line 1))
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.5762656Z   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.5972502Z Collecting jinja2>=3.1.2 (from flask==3.1.3->-r /home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/app/requirements.txt (line 1))
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.6130477Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.6741934Z Collecting markupsafe>=2.1.1 (from flask==3.1.3->-r /home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/app/requirements.txt (line 1))
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.6903644Z   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.7165144Z Collecting werkzeug>=3.1.0 (from flask==3.1.3->-r /home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/app/requirements.txt (line 1))
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.7322787Z   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.7501571Z Collecting iniconfig (from pytest==8.3.3->-r app/requirements-dev.txt (line 2))
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.7659638Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.7898926Z Collecting packaging (from pytest==8.3.3->-r app/requirements-dev.txt (line 2))
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.8055593Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.8244463Z Collecting pluggy<2,>=1.5 (from pytest==8.3.3->-r app/requirements-dev.txt (line 2))
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.8402532Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.8630576Z Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.8991584Z Downloading pytest-8.3.3-py3-none-any.whl (342 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:32.9357880Z Downloading ruff-0.6.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.9 MB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:33.0177688Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.9/10.9 MB 139.9 MB/s  0:00:00
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:33.0340132Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:33.0520787Z Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:33.0699706Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:33.0886561Z Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:33.1061789Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:33.1241440Z Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:33.1418119Z Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:33.1600109Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:33.1777780Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:33.2758542Z Installing collected packages: ruff, pluggy, packaging, markupsafe, itsdangerous, iniconfig, click, blinker, werkzeug, pytest, jinja2, flask
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:34.1255686Z
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:34.1273863Z Successfully installed blinker-1.9.0 click-8.5.1 flask-3.1.3 iniconfig-2.3.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4 pluggy-1.7.0 pytest-8.3.3 ruff-0.6.9 werkzeug-3.1.9
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:34.1282210Z
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:34.1282630Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+lint-test	Run pip install -r app/requirements-dev.txt	2026-12-14T16:14:34.1283469Z [notice] To update, run: pip install --upgrade pip
+lint-test	Run ruff check app	﻿2026-12-14T16:14:34.2086784Z ##[group]Run ruff check app
+lint-test	Run ruff check app	2026-12-14T16:14:34.2087097Z [36;1mruff check app[0m
+lint-test	Run ruff check app	2026-12-14T16:14:34.2124091Z shell: /usr/bin/bash -e {0}
+lint-test	Run ruff check app	2026-12-14T16:14:34.2124343Z env:
+lint-test	Run ruff check app	2026-12-14T16:14:34.2124548Z   IMAGE: ghcr.io/markov404/DEMO-APP
+lint-test	Run ruff check app	2026-12-14T16:14:34.2124885Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+lint-test	Run ruff check app	2026-12-14T16:14:34.2125321Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+lint-test	Run ruff check app	2026-12-14T16:14:34.2125749Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lint-test	Run ruff check app	2026-12-14T16:14:34.2126122Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lint-test	Run ruff check app	2026-12-14T16:14:34.2126505Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lint-test	Run ruff check app	2026-12-14T16:14:34.2126886Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+lint-test	Run ruff check app	2026-12-14T16:14:34.2127199Z ##[endgroup]
+lint-test	Run ruff check app	2026-12-14T16:14:34.2250441Z All checks passed!
+lint-test	Run pytest app/tests -v	﻿2026-12-14T16:14:34.2287661Z ##[group]Run pytest app/tests -v
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.2287997Z [36;1mpytest app/tests -v[0m
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.2323215Z shell: /usr/bin/bash -e {0}
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.2323473Z env:
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.2323677Z   IMAGE: ghcr.io/markov404/DEMO-APP
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.2324029Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.2324460Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.2324880Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.2325259Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.2325633Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.2326215Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.2326542Z ##[endgroup]
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.4780175Z ============================= test session starts ==============================
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.4781633Z platform linux -- Python 3.12.16, pytest-8.3.3, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.4783218Z cachedir: .pytest_cache
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.4783994Z rootdir: /home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.4784817Z configfile: pytest.ini
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.6486030Z collecting ... collected 3 items
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.6486686Z
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.6534700Z app/tests/test_app.py::test_index_returns_200 PASSED                     [ 33%]
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.6548245Z app/tests/test_app.py::test_index_contains_version PASSED                [ 66%]
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.6574531Z app/tests/test_app.py::test_health_is_ok PASSED                          [100%]
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.6575317Z
+lint-test	Run pytest app/tests -v	2026-12-14T16:14:34.6575580Z ============================== 3 passed in 0.18s ===============================
+lint-test	Post Run actions/setup-python@v5	﻿2026-12-14T16:14:34.7053378Z Post job cleanup.
+lint-test	Post Run actions/setup-python@v5	2026-12-14T16:14:34.8282183Z (node:2441) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+lint-test	Post Run actions/setup-python@v5	2026-12-14T16:14:34.8283128Z (Use `node --trace-deprecation ...` to show where the warning was created)
+lint-test	Post Run actions/checkout@v4	﻿2026-12-14T16:14:34.8454481Z Post job cleanup.
+lint-test	Post Run actions/checkout@v4	2026-12-14T16:14:34.9444859Z [command]/usr/bin/git version
+lint-test	Post Run actions/checkout@v4	2026-12-14T16:14:34.9488023Z git version 2.56.1
+lint-test	Post Run actions/checkout@v4	2026-12-14T16:14:34.9529712Z Temporarily overriding HOME='/home/runner/work/_temp/bdbd70d4-277e-4cbb-9546-9b6ef5bead90' before making global git config changes
+lint-test	Post Run actions/checkout@v4	2026-12-14T16:14:34.9531383Z Adding repository directory to the temporary git global config as a safe directory
+lint-test	Post Run actions/checkout@v4	2026-12-14T16:14:34.9535878Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab
+lint-test	Post Run actions/checkout@v4	2026-12-14T16:14:34.9581964Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+lint-test	Post Run actions/checkout@v4	2026-12-14T16:14:34.9622478Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+lint-test	Post Run actions/checkout@v4	2026-12-14T16:14:34.9966597Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+lint-test	Post Run actions/checkout@v4	2026-12-14T16:14:35.0009362Z http.https://github.com/.extraheader
+lint-test	Post Run actions/checkout@v4	2026-12-14T16:14:35.0032979Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+lint-test	Post Run actions/checkout@v4	2026-12-14T16:14:35.0081386Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+lint-test	Post Run actions/checkout@v4	2026-12-14T16:14:35.0416089Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+lint-test	Post Run actions/checkout@v4	2026-12-14T16:14:35.0461454Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+lint-test	Complete job	﻿2026-12-14T16:14:35.0908674Z Cleaning up orphan processes
+lint-test	Complete job	2026-12-14T16:14:35.1341658Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+docker	Set up job	﻿2026-12-14T16:14:41.4274735Z Current runner version: '2.338.2'
+docker	Set up job	2026-12-14T16:14:41.4294862Z ##[group]Runner Image Provisioner
+docker	Set up job	2026-12-14T16:14:41.4295591Z Hosted Compute Agent
+docker	Set up job	2026-12-14T16:14:41.4296014Z Version: 20261111.635
+docker	Set up job	2026-12-14T16:14:41.4296511Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+docker	Set up job	2026-12-14T16:14:41.4297048Z Build Date: 2026-11-11T01:49:01Z
+docker	Set up job	2026-12-14T16:14:41.4297602Z Worker ID: {f078f552-fd48-4e14-ac9a-3f390c532b01}
+docker	Set up job	2026-12-14T16:14:41.4298387Z Region: us-west-2
+docker	Set up job	2026-12-14T16:14:41.4298839Z Cloud: AWS
+docker	Set up job	2026-12-14T16:14:41.4299228Z ##[endgroup]
+docker	Set up job	2026-12-14T16:14:41.4300354Z ##[group]Operating System
+docker	Set up job	2026-12-14T16:14:41.4300793Z Ubuntu
+docker	Set up job	2026-12-14T16:14:41.4301195Z 26.04.1
+docker	Set up job	2026-12-14T16:14:41.4301582Z LTS
+docker	Set up job	2026-12-14T16:14:41.4301960Z ##[endgroup]
+docker	Set up job	2026-12-14T16:14:41.4302369Z ##[group]Runner Image
+docker	Set up job	2026-12-14T16:14:41.4302856Z Image: ubuntu-26.04
+docker	Set up job	2026-12-14T16:14:41.4303270Z Version: 20261129.15.1
+docker	Set up job	2026-12-14T16:14:41.4304072Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+docker	Set up job	2026-12-14T16:14:41.4305319Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+docker	Set up job	2026-12-14T16:14:41.4305996Z ##[endgroup]
+docker	Set up job	2026-12-14T16:14:41.4307062Z ##[group]GITHUB_TOKEN Permissions
+docker	Set up job	2026-12-14T16:14:41.4309153Z Contents: read
+docker	Set up job	2026-12-14T16:14:41.4309628Z Metadata: read
+docker	Set up job	2026-12-14T16:14:41.4310024Z Packages: write
+docker	Set up job	2026-12-14T16:14:41.4310424Z ##[endgroup]
+docker	Set up job	2026-12-14T16:14:41.4312038Z Secret source: Actions
+docker	Set up job	2026-12-14T16:14:41.4312708Z Cache mode: write
+docker	Set up job	2026-12-14T16:14:41.4313318Z Prepare workflow directory
+docker	Set up job	2026-12-14T16:14:41.4690131Z Prepare all required actions
+docker	Set up job	2026-12-14T16:14:41.4749939Z Getting action download info
+docker	Set up job	2026-12-14T16:14:41.9378084Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+docker	Set up job	2026-12-14T16:14:43.3664994Z Download action repository 'aquasecurity/trivy-action@v0.36.0' (SHA:ed142fd0673e97e23eac54620cfb913e5ce36c25)
+docker	Set up job	2026-12-14T16:14:43.6442843Z Download action repository 'docker/build-push-action@v6' (SHA:10e90e3645eae34f1e60eeb005ba3a3d33f178e8)
+docker	Set up job	2026-12-14T16:14:44.0996034Z Getting action download info
+docker	Set up job	2026-12-14T16:14:44.3441233Z Download action repository 'aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514' (SHA:3fb12ec12f41e471780db15c232d5dd185dcb514)
+docker	Set up job	2026-12-14T16:14:44.5390174Z Download action repository 'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae' (SHA:27d5ce7f107fe9357f9df03efb73ab90386fccae)
+docker	Set up job	2026-12-14T16:14:44.7242490Z Getting action download info
+docker	Set up job	2026-12-14T16:14:44.9869766Z Download action repository 'actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb' (SHA:9255dc7a253b0ccc959486e2bca901246202afeb)
+docker	Set up job	2026-12-14T16:14:45.1465574Z Download action repository 'actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8' (SHA:8e8c483db84b4bee98b60c0593521ed34d9990e8)
+docker	Set up job	2026-12-14T16:14:45.2449638Z Complete job name: docker
+docker	Run actions/checkout@v4	﻿2026-12-14T16:14:45.2983775Z ##[group]Run actions/checkout@v4
+docker	Run actions/checkout@v4	2026-12-14T16:14:45.2984303Z with:
+docker	Run actions/checkout@v4	2026-12-14T16:14:45.2984556Z   repository: markov404/mentor-pipeline-lab
+docker	Run actions/checkout@v4	2026-12-14T16:14:45.2986457Z   token: ***
+docker	Run actions/checkout@v4	2026-12-14T16:14:45.2986753Z   ssh-strict: true
+docker	Run actions/checkout@v4	2026-12-14T16:14:45.2987019Z   ssh-user: git
+docker	Run actions/checkout@v4	2026-12-14T16:14:45.2987256Z   persist-credentials: true
+docker	Run actions/checkout@v4	2026-12-14T16:14:45.2987496Z   clean: true
+docker	Run actions/checkout@v4	2026-12-14T16:14:45.2988011Z   sparse-checkout-cone-mode: true
+docker	Run actions/checkout@v4	2026-12-14T16:14:45.2988305Z   fetch-depth: 1
+docker	Run actions/checkout@v4	2026-12-14T16:14:45.2988523Z   fetch-tags: false
+docker	Run actions/checkout@v4	2026-12-14T16:14:45.2988748Z   show-progress: true
+docker	Run actions/checkout@v4	2026-12-14T16:14:45.2988978Z   lfs: false
+docker	Run actions/checkout@v4	2026-12-14T16:14:45.2989205Z   submodules: false
+docker	Run actions/checkout@v4	2026-12-14T16:14:45.2989441Z   set-safe-directory: true
+docker	Run actions/checkout@v4	2026-12-14T16:14:45.2989719Z   allow-unsafe-pr-checkout: false
+docker	Run actions/checkout@v4	2026-12-14T16:14:45.2990110Z env:
+docker	Run actions/checkout@v4	2026-12-14T16:14:45.2990337Z   IMAGE: ghcr.io/markov404/DEMO-APP
+docker	Run actions/checkout@v4	2026-12-14T16:14:45.2990607Z ##[endgroup]
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3547020Z Syncing repository: markov404/mentor-pipeline-lab
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3548814Z ##[group]Getting Git version info
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3549263Z Working directory is '/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab'
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3550092Z [command]/usr/bin/git version
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3550367Z git version 2.56.1
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3563185Z ##[endgroup]
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3572362Z Temporarily overriding HOME='/home/runner/work/_temp/37c079c7-1a7f-471d-92ed-874ef50cf7ac' before making global git config changes
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3572927Z Adding repository directory to the temporary git global config as a safe directory
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3576037Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3644898Z Deleting the contents of '/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab'
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3655936Z ##[group]Initializing the repository
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3657076Z [command]/usr/bin/git init /home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3757522Z hint: Using 'master' as the name for the initial branch. This default branch name
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3758534Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3759107Z hint: to use in all of your new repositories, which will suppress this warning,
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3759624Z hint: call:
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3759839Z hint:
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3760154Z hint: 	git config --global init.defaultBranch <name>
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3760497Z hint:
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3760824Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3761379Z hint: 'development'. The just-created branch can be renamed via this command:
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3761799Z hint:
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3762017Z hint: 	git branch -m <name>
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3762265Z hint:
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3762580Z hint: Disable this message with "git config set advice.defaultBranchName false"
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3773647Z Initialized empty Git repository in /home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.git/
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3782069Z [command]/usr/bin/git remote add origin https://github.com/markov404/mentor-pipeline-lab
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3840609Z ##[endgroup]
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3841248Z ##[group]Disabling automatic garbage collection
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3862269Z [command]/usr/bin/git config --local gc.auto 0
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3868785Z ##[endgroup]
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3869216Z ##[group]Setting up auth
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3873539Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.3901712Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.5273193Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.5298510Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.5483826Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.5507932Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.5690289Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.5716549Z ##[endgroup]
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.5717004Z ##[group]Fetching the repository
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.5723583Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +58aa3a9a4e777a303118eb025924ea2343f3ae2c:refs/remotes/origin/exercise/broken-pipeline
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.9224201Z From https://github.com/markov404/mentor-pipeline-lab
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.9224739Z  * [new ref]         58aa3a9a4e777a303118eb025924ea2343f3ae2c -> origin/exercise/broken-pipeline
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.9227242Z ##[endgroup]
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.9227890Z ##[group]Determining the checkout info
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.9229618Z ##[endgroup]
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.9234405Z [command]/usr/bin/git sparse-checkout disable
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.9281929Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.9302546Z ##[group]Checking out the ref
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.9306446Z [command]/usr/bin/git checkout --progress --force -B exercise/broken-pipeline refs/remotes/origin/exercise/broken-pipeline
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.9386581Z Switched to a new branch 'exercise/broken-pipeline'
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.9393648Z branch 'exercise/broken-pipeline' set up to track 'origin/exercise/broken-pipeline'.
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.9396920Z ##[endgroup]
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.9435224Z [command]/usr/bin/git log -1 --format=%H
+docker	Run actions/checkout@v4	2026-12-14T16:14:48.9453040Z 58aa3a9a4e777a303118eb025924ea2343f3ae2c
+docker	Build image	﻿2026-12-14T16:14:48.9609021Z ##[group]Run docker build --build-arg APP_VERSION=58aa3a9a4e777a303118eb025924ea2343f3ae2c -t $IMAGE:58aa3a9a4e777a303118eb025924ea2343f3ae2c app
+docker	Build image	2026-12-14T16:14:48.9609873Z [36;1mdocker build --build-arg APP_VERSION=58aa3a9a4e777a303118eb025924ea2343f3ae2c -t $IMAGE:58aa3a9a4e777a303118eb025924ea2343f3ae2c app[0m
+docker	Build image	2026-12-14T16:14:48.9631249Z shell: /usr/bin/bash -e {0}
+docker	Build image	2026-12-14T16:14:48.9631480Z env:
+docker	Build image	2026-12-14T16:14:48.9631649Z   IMAGE: ghcr.io/markov404/DEMO-APP
+docker	Build image	2026-12-14T16:14:48.9631849Z ##[endgroup]
+docker	Build image	2026-12-14T16:14:52.5688348Z ERROR: failed to build: invalid tag "ghcr.io/markov404/DEMO-APP:58aa3a9a4e777a303118eb025924ea2343f3ae2c": repository name must be lowercase
+docker	Build image	2026-12-14T16:14:52.5736496Z ##[error]Process completed with exit code 1.
+docker	Post Run actions/checkout@v4	﻿2026-12-14T16:14:52.5837122Z Post job cleanup.
+docker	Post Run actions/checkout@v4	2026-12-14T16:14:52.6510482Z [command]/usr/bin/git version
+docker	Post Run actions/checkout@v4	2026-12-14T16:14:52.6548093Z git version 2.56.1
+docker	Post Run actions/checkout@v4	2026-12-14T16:14:52.6580335Z Temporarily overriding HOME='/home/runner/work/_temp/56455995-4a7b-40f2-a1b8-8a8c9ebbe9c5' before making global git config changes
+docker	Post Run actions/checkout@v4	2026-12-14T16:14:52.6580961Z Adding repository directory to the temporary git global config as a safe directory
+docker	Post Run actions/checkout@v4	2026-12-14T16:14:52.6585010Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab
+docker	Post Run actions/checkout@v4	2026-12-14T16:14:52.6617804Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+docker	Post Run actions/checkout@v4	2026-12-14T16:14:52.6643684Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+docker	Post Run actions/checkout@v4	2026-12-14T16:14:52.6851993Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+docker	Post Run actions/checkout@v4	2026-12-14T16:14:52.6877448Z http.https://github.com/.extraheader
+docker	Post Run actions/checkout@v4	2026-12-14T16:14:52.6884457Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+docker	Post Run actions/checkout@v4	2026-12-14T16:14:52.6913522Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+docker	Post Run actions/checkout@v4	2026-12-14T16:14:52.7112554Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+docker	Post Run actions/checkout@v4	2026-12-14T16:14:52.7143560Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+docker	Complete job	﻿2026-12-14T16:14:52.7436011Z Cleaning up orphan processes
+docker	Complete job	2026-12-14T16:14:52.7667045Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

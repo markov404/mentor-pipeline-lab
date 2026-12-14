@@ -1,0 +1,9 @@
+Семинар наставника
+Марков Марк Дмитриевич
+Лабораторная работа: сквозной CI/CD-пайплайн
+
+Открытый репозиторий:
+https://github.com/markov404/mentor-pipeline-lab
+
+Отчёт:
+https://github.com/markov404/mentor-pipeline-lab/blob/main/report/REPORT.txt

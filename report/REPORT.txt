@@ -1,1 +1,190 @@
-Контрольные запуски ещё не выполнены. Итоговый отчёт появится после проверки.
+СЕМИНАР НАСТАВНИКА
+Лабораторная работа: сквозной CI/CD-пайплайн
+Марков Марк Дмитриевич
+
+Репозиторий: https://github.com/markov404/mentor-pipeline-lab
+Основа задания: https://github.com/vladoky/pipeline-lab-students
+
+Приложение на Flask собирается в Docker. GitHub Actions проверяет код и образ,
+публикует его в GHCR. Artifactory получает образ через remote-кэш, после чего
+он проходит staging -> release и запускается через Docker Compose.
+
+Проверки контейнерного стенда выполнены на временном Ubuntu runner GitHub Actions.
+Адреса localhost в журналах относятся к этому runner. На локальном Windows
+проверены ruff и pytest: все проверки линтера и три теста прошли.
+Инструкции повторного запуска находятся в README.txt.
+
+ЗАНЯТИЕ 1. ОСНОВНАЯ ЦЕПОЧКА
+
+В CI последовательно выполняются lint-test, docker и smoke. Docker-задача
+публикует образ только после успешного сканирования. Smoke скачивает именно
+опубликованный digest и проверяет HTTP-статус, JSON /health, имя сервиса и версию /.
+В Artifactory созданы docker-ghcr, docker, docker-staging-local и docker-release-local.
+
+Зелёный CI: https://github.com/markov404/mentor-pipeline-lab/actions/runs/49331611075
+Полный контейнерный прогон: https://github.com/markov404/mentor-pipeline-lab/actions/runs/49332711522
+Скриншоты: evidence/ci-green.png, evidence/ghcr.png, evidence/jcr-repositories.png.
+
+1. КЭШ ЗАВИСИМОСТЕЙ И СЛОЁВ
+
+Python-кэш задаётся в actions/setup-python:
+    cache: pip
+    cache-dependency-path:
+      app/requirements-dev.txt
+      app/requirements.txt
+
+Для Docker используются docker/setup-buildx-action@v3 и docker/build-push-action@v6:
+    cache-from: type=gha
+    cache-to: type=gha,mode=max
+Полная конфигурация: .github/workflows/ci.yml. При ручном запуске параметр
+build_cache=false позволяет отключить чтение сохранённых слоёв.
+
+Первый main-прогон: docker 77 с, шаг сборки 21 с.
+Следующий main-прогон: docker 63 с, шаг сборки 9 с.
+Dockerfile и зависимости между этими запусками не менялись; в app.py добавлено
+поле deployment для следующего упражнения. Слои установки зависимостей
+использовались повторно, а слой приложения пересобирался. На время всей задачи
+также влияют сканирование и передача артефактов, поэтому время сборки указано отдельно.
+
+Результаты: https://github.com/markov404/mentor-pipeline-lab/actions/runs/49330784193
+           https://github.com/markov404/mentor-pipeline-lab/actions/runs/49331611075
+Времена взяты из started_at/completed_at REST API jobs; исходные ответы:
+evidence/ci-cold-jobs.json, evidence/ci-warm-jobs.json.
+Скриншоты: evidence/cache-cold.png, evidence/cache-warm.png.
+
+2. ВЕРСИЯ ИЗ GIT-ТЕГА
+
+Workflow запускается по тегам v*. APP_VERSION берётся из имени тега без v;
+при запуске по ветке используется полный SHA. Правила docker/metadata-action:
+    type=sha,format=long
+    type=semver,pattern={{version}}
+    type=raw,value=latest,enable={{is_default_branch}}
+flavor: latest=auto также назначает latest при semver-релизе.
+Для учебных веток latest не создаётся основным workflow.
+
+Выпущены v0.1.0, v1.0.0 и v1.0.1. Первые два тега указывают на базовую версию,
+вторая версия приложения добавляет deployment в ответ /.
+В GHCR проверены теги 0.1.0, 1.0.0, 1.0.1, latest и теги SHA.
+Версия 0.1.0 также скачана через Artifactory и проверена release-скриптом.
+
+Релизный CI: https://github.com/markov404/mentor-pipeline-lab/actions/runs/49332276195
+Теги: evidence/ghcr-tags.json, скриншоты evidence/tag-release.png и evidence/ghcr.png.
+Проверка 0.1.0: evidence/release-0.1.0.json.
+
+3. ПРОВЕРКА УЯЗВИМОСТЕЙ
+
+В отдельной контрольной ветке зафиксированы устаревшие Flask 2.3.1 и Werkzeug 2.3.3.
+Линтер и тесты прошли, но задача docker остановилась на security gate:
+https://github.com/markov404/mentor-pipeline-lab/actions/runs/49331627351
+
+Исправляемые находки:
+  CVE-2023-30861: Flask 2.3.1; исправление 2.3.2, 2.2.5
+  CVE-2024-34069: Werkzeug 2.3.3; исправление 3.0.3
+
+В основной версии используется Flask 3.1.3 и совместимая новая версия Werkzeug.
+Обновляются пакеты Debian, из runtime удалены ненужные pip, setuptools и ensurepip.
+В полном отчёте основной версии: HIGH 47, CRITICAL 0.
+В блокирующем отчёте исправляемых HIGH/CRITICAL нет.
+
+Большинство оставшихся находок не имеет опубликованного исправления для пакета
+данного дистрибутива. Поэтому блокирующая проверка использует ignore-unfixed: true,
+а полный отчёт сохраняется отдельно. Это не означает, что находки безопасны.
+.trivyignore содержит только пояснения, подавленных CVE нет.
+Починка выполнена обновлением зависимостей, а не исключением CVE из проверки.
+
+Политика: severity: CRITICAL,HIGH; exit-code: '1'.
+Исходные JSON: evidence/trivy-trivy-negative/ и evidence/trivy-ci-warm/.
+Скриншот отрицательной проверки: evidence/trivy-red.png.
+
+4. ТРИ ОШИБКИ В УЧЕБНОМ WORKFLOW
+
+Проверка выполнена в exercise/broken-pipeline:
+  1) Лишний отступ у ruff -> выровнен список steps.
+  2) DEMO-APP в имени образа -> имя заменено на строчное mentor-pipeline-lab.
+  3) Push без входа в GHCR -> добавлен docker/login-action@v3 с GITHUB_TOKEN.
+
+Первый отказ: https://github.com/markov404/mentor-pipeline-lab/actions/runs/49331649422
+Второй: https://github.com/markov404/mentor-pipeline-lab/actions/runs/49332096854
+Третий: https://github.com/markov404/mentor-pipeline-lab/actions/runs/49332494499
+После исправлений: https://github.com/markov404/mentor-pipeline-lab/actions/runs/49333063712
+После успешного запуска broken.yml удалён. В main этого временного workflow нет.
+Скриншот: evidence/broken-fixed.png.
+
+5. SMOKE-ПРОВЕРКА
+
+smoke зависит от docker. Образ выбирается по digest результата публикации,
+чтобы сборки одного SHA по ветке и по тегу не подменяли друг другу версию.
+scripts/smoke.py повторяет запросы при старте и завершает процесс ошибкой,
+если HTTP-статус, JSON или версия не соответствуют ожидаемым.
+
+В отрицательном сценарии контейнер запущен с HEALTH_STATUS_CODE=500.
+Это включает HTTP 500 у /health без изменения основного образа или ожидаемых
+результатов unit-тестов. lint-test и docker прошли, smoke завершился ошибкой.
+После удаления параметра запуска проверка прошла.
+
+Отрицательная проверка: https://github.com/markov404/mentor-pipeline-lab/actions/runs/49331639476
+После восстановления: https://github.com/markov404/mentor-pipeline-lab/actions/runs/49332509214
+Скриншоты: evidence/smoke-negative.png, evidence/smoke-restored.png.
+Полная джоба smoke находится в .github/workflows/ci.yml.
+
+6. PROMOTION И ДЕПЛОЙ ИЗ RELEASE
+
+Образ берётся из GHCR через virtual docker и remote docker-ghcr, затем
+публикуется в docker-staging-local. Promotion выполняется командой:
+
+  jf rt docker-promote pipeline-lab docker-staging-local docker-release-local --source-tag=1.0.0 --target-tag=1.0.0 --copy=true
+
+Три аргумента: имя образа, исходный репозиторий, целевой репозиторий.
+--source-tag выбирает версию, --copy=true сохраняет исходный образ в staging.
+После promotion Docker Image ID в staging и release совпадает:
+  sha256:64589e8bc85b7367c79edf05bfe3229f7afdf0c9ac2ea3af68e223023e049581
+
+В docker-compose.deploy.yml приложение берётся из:
+  localhost:8081/docker-release-local/pipeline-lab:${APP_VERSION:-1.0.0}
+
+Простой push в release обходит staging и проверку допуска. Promotion переносит
+уже проверенный артефакт без пересборки. Раздельные права на staging и release
+позволяют отдельно контролировать выпуск; в лабораторной используется учебный
+администратор локального JCR.
+
+Команды и список release-файлов: evidence/release-1.0.0.txt.
+Совпадение образов: evidence/promoted-image-ids.txt.
+Скриншоты настройки: evidence/jcr-repositories.png, evidence/jcr-config-docker.png,
+evidence/jcr-config-docker-staging-local.png, evidence/jcr-config-docker-release-local.png.
+
+7. ОТКАТ
+
+Версия 1.0.1 содержит новое поле deployment. После её выпуска выполнено:
+  python scripts/release.py 1.0.0 --deploy-only
+
+Выпуск 1.0.1 через staging/release занял 18.614 с.
+Откат на сохранённую 1.0.0 занял 15.978 с.
+Это время скачивания, CLI/Compose и ожидания готовности; сборка CI в него не входит.
+Ответ / до и после приведён в EXECUTION.txt и исходных HTTP JSON.
+После отката версия снова 1.0.0, поле deployment отсутствует. Сборка не запускалась.
+
+Без реестра пришлось бы заново получать зависимости и собирать образ на сервере,
+что увеличивает время и может изменить результат при незакреплённых версиях.
+latest изменяется и не указывает на предыдущий выпуск. Для отката используется
+фиксированный semver; в промышленной системе дополнительно фиксируется digest.
+
+8. ПОЛНЫЙ ЦИКЛ
+
+Контрольный запуск: https://github.com/markov404/mentor-pipeline-lab/actions/runs/49332711522
+Проверены выпуск 0.1.0, promotion/deploy 1.0.0, обновление до 1.0.1, откат на 1.0.0
+и восстановление 1.0.1. Скрипт verify_cycle.py проверил успешность всех действий,
+версии HTTP-ответов, появление и исчезновение deployment, health и Image ID.
+Полный журнал: EXECUTION.txt.
+
+Итоговая проверка:
+  - main CI и релизный CI прошли: evidence/ci-green.png, evidence/tag-release.png;
+  - broken.yml удалён после учебной проверки: evidence/workflows.png;
+  - .trivyignore документирует политику, CVE не подавлены: evidence/trivy-policy.png;
+  - Compose использует docker-release-local: evidence/deploy-compose.png;
+  - контейнер запущен и /health отвечает ok: evidence/final-compose-ps.txt,
+    evidence/final-health.json;
+  - откат занял меньше минуты: evidence/rollback-1.0.0.json;
+  - снимок полного прогона: evidence/full-cycle.png.
+
+После сохранения результатов временные контейнеры GitHub runner остановлены.
+Для повторной демонстрации команды приведены в README.txt.

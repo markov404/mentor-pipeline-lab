@@ -1,0 +1,173 @@
+{
+  "version": "0.1.0",
+  "deploy_only": false,
+  "started_at": "2026-12-14T16:22:06.077000+00:00",
+  "steps": [
+    {
+      "command": [
+        "docker",
+        "--config",
+        "/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.local/docker",
+        "login",
+        "localhost:8081",
+        "--username",
+        "admin",
+        "--password-stdin"
+      ],
+      "exit_code": 0,
+      "output": "\nWARNING! Your credentials are stored unencrypted in '/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.local/docker/config.json'.\nConfigure a credential helper to remove this warning. See\nhttps://docs.docker.com/go/credential-store/\n\nLogin Succeeded\n"
+    },
+    {
+      "command": [
+        "docker",
+        "--config",
+        "/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.local/docker",
+        "pull",
+        "localhost:8081/docker/markov404/mentor-pipeline-lab:0.1.0"
+      ],
+      "exit_code": 0,
+      "output": "0.1.0: Pulling from docker/markov404/mentor-pipeline-lab\n44136fa355b3: Already exists\nf57666bc33f5: Pulling fs layer\ne3e428093f5e: Pulling fs layer\n166cc87139d0: Pulling fs layer\n30cf67d7101c: Pulling fs layer\n40748add9f4f: Pulling fs layer\ne08fc791a41d: Pulling fs layer\n3e8995a4b3cc: Pulling fs layer\ne3e790c3a123: Pulling fs layer\n286d8c291daa: Pulling fs layer\n8f02c6891e93: Download complete\n286d8c291daa: Download complete\ne3e790c3a123: Download complete\n30cf67d7101c: Download complete\nf57666bc33f5: Download complete\ne08fc791a41d: Download complete\ne3e428093f5e: Download complete\n166cc87139d0: Download complete\n40748add9f4f: Download complete\n3e8995a4b3cc: Download complete\n30cf67d7101c: Pull complete\n40748add9f4f: Pull complete\n286d8c291daa: Pull complete\ne3e428093f5e: Pull complete\ne3e790c3a123: Pull complete\n166cc87139d0: Pull complete\n3e8995a4b3cc: Pull complete\nf57666bc33f5: Pull complete\ne08fc791a41d: Pull complete\nDigest: sha256:7c6cd59d21ff5dca5c75a36523c72a37bb33e1254ba42f4483499102a5f22dd4\nStatus: Downloaded newer image for localhost:8081/docker/markov404/mentor-pipeline-lab:0.1.0\nlocalhost:8081/docker/markov404/mentor-pipeline-lab:0.1.0\n"
+    },
+    {
+      "command": [
+        "docker",
+        "tag",
+        "localhost:8081/docker/markov404/mentor-pipeline-lab:0.1.0",
+        "localhost:8081/docker-staging-local/pipeline-lab:0.1.0"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "docker",
+        "--config",
+        "/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.local/docker",
+        "push",
+        "localhost:8081/docker-staging-local/pipeline-lab:0.1.0"
+      ],
+      "exit_code": 0,
+      "output": "The push refers to repository [localhost:8081/docker-staging-local/pipeline-lab]\n3e8995a4b3cc: Layer already exists\ne08fc791a41d: Layer already exists\n40748add9f4f: Layer already exists\ne3e428093f5e: Layer already exists\n286d8c291daa: Layer already exists\ne3e790c3a123: Layer already exists\n166cc87139d0: Layer already exists\n8f02c6891e93: Already exists\nf57666bc33f5: Layer already exists\n30cf67d7101c: Layer already exists\n44136fa355b3: Pushed\n0.1.0: digest: sha256:7c6cd59d21ff5dca5c75a36523c72a37bb33e1254ba42f4483499102a5f22dd4 size: 856\n"
+    },
+    {
+      "command": [
+        "/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.tools/jf",
+        "c",
+        "add",
+        "lab",
+        "--url=http://127.0.0.1:8082",
+        "--artifactory-url=http://127.0.0.1:8081/artifactory",
+        "--user=admin",
+        "--password=<redacted>",
+        "--interactive=false",
+        "--overwrite=true"
+      ],
+      "exit_code": 0,
+      "output": "16:22:11 [Warn] failed while trying to check latest JFrog CLI version: received HTTP status Forbidden from Github, there is no GitHub token, please set github token to avoid anonymous calls rate limits: {\"message\":\"API rate limit exceeded for 3.42.157.133. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"documentation_url\":\"https://docs.github.com/rest/overview/resources-in-the-rest-api#rate-limiting\"}\n\n"
+    },
+    {
+      "command": [
+        "/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.tools/jf",
+        "rt",
+        "docker-promote",
+        "pipeline-lab",
+        "docker-staging-local",
+        "docker-release-local",
+        "--source-tag=0.1.0",
+        "--target-tag=0.1.0",
+        "--copy=true",
+        "--server-id=lab"
+      ],
+      "exit_code": 0,
+      "output": "16:22:11 [Info] Promoted image pipeline-lab to: docker-release-local repository.\n"
+    },
+    {
+      "command": [
+        "/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.tools/jf",
+        "rt",
+        "s",
+        "docker-release-local/pipeline-lab/0.1.0/*",
+        "--server-id=lab"
+      ],
+      "exit_code": 0,
+      "output": "16:22:11 [Info] Searching artifacts...\n16:22:11 [Info] Found 1 artifact.\n[\n  {\n    \"path\": \"docker-release-local/pipeline-lab/0.1.0/list.manifest.json\",\n    \"type\": \"file\",\n    \"size\": 856,\n    \"created\": \"2026-12-14T16:22:11.273Z\",\n    \"modified\": \"2026-12-14T16:22:11.273Z\",\n    \"sha1\": \"b53c4642f8ce0d5d499c05e409fa785c699263e2\",\n    \"sha256\": \"7c6cd59d21ff5dca5c75a36523c72a37bb33e1254ba42f4483499102a5f22dd4\",\n    \"md5\": \"8aeb11622640ed826b1fb466d1347893\",\n    \"props\": {\n      \"artifactory.content-type\": [\n        \"application/vnd.oci.image.index.v1+json\"\n      ],\n      \"docker.manifest\": [\n        \"0.1.0\"\n      ],\n      \"docker.manifest.digest\": [\n        \"sha256:7c6cd59d21ff5dca5c75a36523c72a37bb33e1254ba42f4483499102a5f22dd4\"\n      ],\n      \"docker.manifest.type\": [\n        \"application/vnd.oci.image.index.v1+json\"\n      ],\n      \"docker.repoName\": [\n        \"pipeline-lab\"\n      ],\n      \"sha256\": [\n        \"7c6cd59d21ff5dca5c75a36523c72a37bb33e1254ba42f4483499102a5f22dd4\"\n      ]\n    }\n  }\n]\n"
+    },
+    {
+      "command": [
+        "docker",
+        "--config",
+        "/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.local/docker",
+        "compose",
+        "-p",
+        "mentor-release",
+        "-f",
+        "docker-compose.deploy.yml",
+        "pull"
+      ],
+      "exit_code": 0,
+      "output": " Image localhost:8081/docker-release-local/pipeline-lab:0.1.0 Pulling \n Image localhost:8081/docker-release-local/pipeline-lab:0.1.0 Pulled \n"
+    },
+    {
+      "command": [
+        "docker",
+        "--config",
+        "/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.local/docker",
+        "compose",
+        "-p",
+        "mentor-release",
+        "-f",
+        "docker-compose.deploy.yml",
+        "up",
+        "-d",
+        "--wait",
+        "--wait-timeout",
+        "120"
+      ],
+      "exit_code": 0,
+      "output": " Network mentor-release_default Creating \n Network mentor-release_default Created \n Container mentor-demo-app Creating \n Container mentor-demo-app Created \n Container mentor-demo-app Starting \n Container mentor-demo-app Started \n Container mentor-demo-app Waiting \n Container mentor-demo-app Healthy \n"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "mentor-release",
+        "-f",
+        "docker-compose.deploy.yml",
+        "ps"
+      ],
+      "exit_code": 0,
+      "output": "NAME              IMAGE                                                    COMMAND                  SERVICE   CREATED         STATUS                   PORTS\nmentor-demo-app   localhost:8081/docker-release-local/pipeline-lab:0.1.0   \"python -m flask --a…\"   app       5 seconds ago   Up 5 seconds (healthy)   127.0.0.1:8080->8000/tcp\n"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "scripts/smoke.py",
+        "--base-url",
+        "http://127.0.0.1:8080",
+        "--expected-version",
+        "0.1.0"
+      ],
+      "exit_code": 0,
+      "output": "{\"status\": \"ok\"}\n{\"service\": \"demo-app\", \"version\": \"0.1.0\"}\n"
+    }
+  ],
+  "release_storage": {
+    "repo": "docker-release-local",
+    "path": "/pipeline-lab/0.1.0",
+    "created": "2026-12-14T16:22:11.274Z",
+    "createdBy": "admin",
+    "lastModified": "2026-12-14T16:22:11.274Z",
+    "modifiedBy": "admin",
+    "lastUpdated": "2026-12-14T16:22:11.274Z",
+    "children": [
+      {
+        "uri": "/list.manifest.json",
+        "folder": false
+      }
+    ],
+    "uri": "http://localhost:8081/artifactory/api/storage/docker-release-local/pipeline-lab/0.1.0"
+  },
+  "success": true,
+  "duration_seconds": 11.868
+}

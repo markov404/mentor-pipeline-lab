@@ -1,0 +1,173 @@
+{
+  "version": "1.0.0",
+  "deploy_only": false,
+  "started_at": "2026-12-14T16:22:18.000966+00:00",
+  "steps": [
+    {
+      "command": [
+        "docker",
+        "--config",
+        "/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.local/docker",
+        "login",
+        "localhost:8081",
+        "--username",
+        "admin",
+        "--password-stdin"
+      ],
+      "exit_code": 0,
+      "output": "Login Succeeded\n"
+    },
+    {
+      "command": [
+        "docker",
+        "--config",
+        "/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.local/docker",
+        "pull",
+        "localhost:8081/docker/markov404/mentor-pipeline-lab:1.0.0"
+      ],
+      "exit_code": 0,
+      "output": "1.0.0: Pulling from docker/markov404/mentor-pipeline-lab\n44136fa355b3: Already exists\n9cfe4fbd896d: Download complete\nDigest: sha256:64589e8bc85b7367c79edf05bfe3229f7afdf0c9ac2ea3af68e223023e049581\nStatus: Downloaded newer image for localhost:8081/docker/markov404/mentor-pipeline-lab:1.0.0\nlocalhost:8081/docker/markov404/mentor-pipeline-lab:1.0.0\n"
+    },
+    {
+      "command": [
+        "docker",
+        "tag",
+        "localhost:8081/docker/markov404/mentor-pipeline-lab:1.0.0",
+        "localhost:8081/docker-staging-local/pipeline-lab:1.0.0"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "docker",
+        "--config",
+        "/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.local/docker",
+        "push",
+        "localhost:8081/docker-staging-local/pipeline-lab:1.0.0"
+      ],
+      "exit_code": 0,
+      "output": "The push refers to repository [localhost:8081/docker-staging-local/pipeline-lab]\n44136fa355b3: Already exists\n286d8c291daa: Layer already exists\ne3e790c3a123: Layer already exists\n166cc87139d0: Layer already exists\n9cfe4fbd896d: Already exists\nf57666bc33f5: Layer already exists\ne3e428093f5e: Layer already exists\n40748add9f4f: Layer already exists\n3e8995a4b3cc: Layer already exists\n30cf67d7101c: Layer already exists\ne08fc791a41d: Layer already exists\n1.0.0: digest: sha256:64589e8bc85b7367c79edf05bfe3229f7afdf0c9ac2ea3af68e223023e049581 size: 856\n"
+    },
+    {
+      "command": [
+        "/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.tools/jf",
+        "c",
+        "add",
+        "lab",
+        "--url=http://127.0.0.1:8082",
+        "--artifactory-url=http://127.0.0.1:8081/artifactory",
+        "--user=admin",
+        "--password=<redacted>",
+        "--interactive=false",
+        "--overwrite=true"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.tools/jf",
+        "rt",
+        "docker-promote",
+        "pipeline-lab",
+        "docker-staging-local",
+        "docker-release-local",
+        "--source-tag=1.0.0",
+        "--target-tag=1.0.0",
+        "--copy=true",
+        "--server-id=lab"
+      ],
+      "exit_code": 0,
+      "output": "16:22:21 [Info] Promoted image pipeline-lab to: docker-release-local repository.\n"
+    },
+    {
+      "command": [
+        "/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.tools/jf",
+        "rt",
+        "s",
+        "docker-release-local/pipeline-lab/1.0.0/*",
+        "--server-id=lab"
+      ],
+      "exit_code": 0,
+      "output": "16:22:21 [Info] Searching artifacts...\n16:22:21 [Info] Found 1 artifact.\n[\n  {\n    \"path\": \"docker-release-local/pipeline-lab/1.0.0/list.manifest.json\",\n    \"type\": \"file\",\n    \"size\": 856,\n    \"created\": \"2026-12-14T16:22:21.400Z\",\n    \"modified\": \"2026-12-14T16:22:21.400Z\",\n    \"sha1\": \"574bebc9426dba76d453447f0b572164a3451f84\",\n    \"sha256\": \"64589e8bc85b7367c79edf05bfe3229f7afdf0c9ac2ea3af68e223023e049581\",\n    \"md5\": \"12a9a9e424d74b63eb9ce1e40a999193\",\n    \"props\": {\n      \"artifactory.content-type\": [\n        \"application/vnd.oci.image.index.v1+json\"\n      ],\n      \"docker.manifest\": [\n        \"1.0.0\"\n      ],\n      \"docker.manifest.digest\": [\n        \"sha256:64589e8bc85b7367c79edf05bfe3229f7afdf0c9ac2ea3af68e223023e049581\"\n      ],\n      \"docker.manifest.type\": [\n        \"application/vnd.oci.image.index.v1+json\"\n      ],\n      \"docker.repoName\": [\n        \"pipeline-lab\"\n      ],\n      \"sha256\": [\n        \"64589e8bc85b7367c79edf05bfe3229f7afdf0c9ac2ea3af68e223023e049581\"\n      ]\n    }\n  }\n]\n"
+    },
+    {
+      "command": [
+        "docker",
+        "--config",
+        "/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.local/docker",
+        "compose",
+        "-p",
+        "mentor-release",
+        "-f",
+        "docker-compose.deploy.yml",
+        "pull"
+      ],
+      "exit_code": 0,
+      "output": " Image localhost:8081/docker-release-local/pipeline-lab:1.0.0 Pulling \n Image localhost:8081/docker-release-local/pipeline-lab:1.0.0 Pulled \n"
+    },
+    {
+      "command": [
+        "docker",
+        "--config",
+        "/home/runner/work/mentor-pipeline-lab/mentor-pipeline-lab/.local/docker",
+        "compose",
+        "-p",
+        "mentor-release",
+        "-f",
+        "docker-compose.deploy.yml",
+        "up",
+        "-d",
+        "--wait",
+        "--wait-timeout",
+        "120"
+      ],
+      "exit_code": 0,
+      "output": " Container mentor-demo-app Recreate \n Container mentor-demo-app Recreated \n Container mentor-demo-app Starting \n Container mentor-demo-app Started \n Container mentor-demo-app Waiting \n Container mentor-demo-app Healthy \n"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "mentor-release",
+        "-f",
+        "docker-compose.deploy.yml",
+        "ps"
+      ],
+      "exit_code": 0,
+      "output": "NAME              IMAGE                                                    COMMAND                  SERVICE   CREATED          STATUS                   PORTS\nmentor-demo-app   localhost:8081/docker-release-local/pipeline-lab:1.0.0   \"python -m flask --a…\"   app       16 seconds ago   Up 5 seconds (healthy)   127.0.0.1:8080->8000/tcp\n"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "scripts/smoke.py",
+        "--base-url",
+        "http://127.0.0.1:8080",
+        "--expected-version",
+        "1.0.0"
+      ],
+      "exit_code": 0,
+      "output": "{\"status\": \"ok\"}\n{\"service\": \"demo-app\", \"version\": \"1.0.0\"}\n"
+    }
+  ],
+  "release_storage": {
+    "repo": "docker-release-local",
+    "path": "/pipeline-lab/1.0.0",
+    "created": "2026-12-14T16:22:21.401Z",
+    "createdBy": "admin",
+    "lastModified": "2026-12-14T16:22:21.401Z",
+    "modifiedBy": "admin",
+    "lastUpdated": "2026-12-14T16:22:21.401Z",
+    "children": [
+      {
+        "uri": "/list.manifest.json",
+        "folder": false
+      }
+    ],
+    "uri": "http://localhost:8081/artifactory/api/storage/docker-release-local/pipeline-lab/1.0.0"
+  },
+  "success": true,
+  "duration_seconds": 19.697
+}

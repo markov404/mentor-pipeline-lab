@@ -9,7 +9,8 @@ GitHub Actions -> GHCR -> Artifactory -> Docker Compose.
 
 Приложение: app/app.py. Проверки: app/tests/ и scripts/smoke.py.
 CI: .github/workflows/ci.yml. Полный цикл: .github/workflows/full-cycle.yml.
-После контрольных запусков результаты будут записаны в report/REPORT.txt.
+Отчёт: report/REPORT.txt. Журнал полного цикла: report/EXECUTION.txt.
+Скриншоты и исходные результаты: report/evidence/.
 
 Проверка без Docker:
   python -m pip install -r app/requirements-dev.txt

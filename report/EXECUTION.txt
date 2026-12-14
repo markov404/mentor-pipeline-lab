@@ -1,0 +1,30 @@
+ПОЛНЫЙ ЦИКЛ. ЖУРНАЛ КОНТРОЛЬНОГО ЗАПУСКА
+
+https://github.com/markov404/mentor-pipeline-lab/actions/runs/49332711522
+
+release-0.1.0.json: success=True; deploy_only=False; 11.868 с
+release-1.0.0.json: success=True; deploy_only=False; 19.697 с
+release-1.0.1.json: success=True; deploy_only=False; 18.614 с
+rollback-1.0.0.json: success=True; deploy_only=True; 15.978 с
+rollback-1.0.1.json: success=True; deploy_only=True; 15.964 с
+
+HTTP-ответы:
+http-1.0.0.json
+{"service": "demo-app", "version": "1.0.0"}
+
+http-1.0.1.json
+{"deployment": "release", "service": "demo-app", "version": "1.0.1"}
+
+http-after-rollback.json
+{"service": "demo-app", "version": "1.0.0"}
+
+final-health.json
+{"status": "ok"}
+
+Image ID staging/release:
+sha256:64589e8bc85b7367c79edf05bfe3229f7afdf0c9ac2ea3af68e223023e049581
+sha256:64589e8bc85b7367c79edf05bfe3229f7afdf0c9ac2ea3af68e223023e049581
+
+Состояние контейнера после восстановления 1.0.1:
+NAME              IMAGE                                                    COMMAND                  SERVICE   CREATED          STATUS                   PORTS
+mentor-demo-app   localhost:8081/docker-release-local/pipeline-lab:1.0.1   "python -m flask --a…"   app       16 seconds ago   Up 5 seconds (healthy)   127.0.0.1:8080->8000/tcp

@@ -1,0 +1,16 @@
+{
+  "repository.png": "https://github.com/markov404/mentor-pipeline-lab/tree/main/app",
+  "ci-green.png": "https://github.com/markov404/mentor-pipeline-lab/actions/runs/49331611075",
+  "cache-cold.png": "https://github.com/markov404/mentor-pipeline-lab/actions/runs/49330784193",
+  "cache-warm.png": "https://github.com/markov404/mentor-pipeline-lab/actions/runs/49331611075",
+  "tag-release.png": "https://github.com/markov404/mentor-pipeline-lab/actions/runs/49332276195",
+  "ghcr.png": "https://github.com/users/markov404/packages/container/package/mentor-pipeline-lab",
+  "trivy-red.png": "https://github.com/markov404/mentor-pipeline-lab/actions/runs/49331627351",
+  "broken-fixed.png": "https://github.com/markov404/mentor-pipeline-lab/actions/runs/49333063712",
+  "smoke-negative.png": "https://github.com/markov404/mentor-pipeline-lab/actions/runs/49331639476",
+  "smoke-restored.png": "https://github.com/markov404/mentor-pipeline-lab/actions/runs/49332509214",
+  "full-cycle.png": "https://github.com/markov404/mentor-pipeline-lab/actions/runs/49332711522",
+  "workflows.png": "https://github.com/markov404/mentor-pipeline-lab/tree/main/.github/workflows",
+  "trivy-policy.png": "https://github.com/markov404/mentor-pipeline-lab/blob/main/.trivyignore",
+  "deploy-compose.png": "https://github.com/markov404/mentor-pipeline-lab/blob/main/docker-compose.deploy.yml"
+}

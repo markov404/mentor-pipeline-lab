@@ -1,0 +1,185 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 151805976639,
+      "run_id": 49332711522,
+      "workflow_name": "full-cycle",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/markov404/mentor-pipeline-lab/actions/runs/49332711522",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWTP17s8AAAAjWFdgPw",
+      "head_sha": "5127802dc1b459708381d3b78b6a71d60b117136",
+      "url": "https://api.github.com/repos/markov404/mentor-pipeline-lab/actions/jobs/151805976639",
+      "html_url": "https://github.com/markov404/mentor-pipeline-lab/actions/runs/49332711522/job/151805976639",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-14T16:17:11Z",
+      "started_at": "2026-12-14T16:17:13Z",
+      "completed_at": "2026-12-14T16:23:54Z",
+      "name": "registry-promotion-rollback",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-14T16:17:14Z",
+          "completed_at": "2026-12-14T16:17:17Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-14T16:17:17Z",
+          "completed_at": "2026-12-14T16:17:21Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-14T16:17:21Z",
+          "completed_at": "2026-12-14T16:17:21Z"
+        },
+        {
+          "name": "Prepare individual local registry key and CLI",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-14T16:17:21Z",
+          "completed_at": "2026-12-14T16:17:28Z"
+        },
+        {
+          "name": "Start PostgreSQL and Artifactory on this runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-14T16:17:28Z",
+          "completed_at": "2026-12-14T16:19:04Z"
+        },
+        {
+          "name": "Wait for Artifactory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-14T16:19:04Z",
+          "completed_at": "2026-12-14T16:20:36Z"
+        },
+        {
+          "name": "Configure remote, virtual, staging and release",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-14T16:20:36Z",
+          "completed_at": "2026-12-14T16:22:06Z"
+        },
+        {
+          "name": "Verify tagged application 0.1.0 through Artifactory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-14T16:22:06Z",
+          "completed_at": "2026-12-14T16:22:17Z"
+        },
+        {
+          "name": "Release 1.0.0 through staging and release",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-14T16:22:17Z",
+          "completed_at": "2026-12-14T16:22:37Z"
+        },
+        {
+          "name": "Release 1.0.1 with the visible application change",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-14T16:22:37Z",
+          "completed_at": "2026-12-14T16:22:56Z"
+        },
+        {
+          "name": "Roll back to 1.0.0 without any build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-14T16:22:56Z",
+          "completed_at": "2026-12-14T16:23:12Z"
+        },
+        {
+          "name": "Restore 1.0.1 and record final health",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-14T16:23:12Z",
+          "completed_at": "2026-12-14T16:23:28Z"
+        },
+        {
+          "name": "Independently verify all recorded outcomes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-14T16:23:28Z",
+          "completed_at": "2026-12-14T16:23:28Z"
+        },
+        {
+          "name": "Save runner-side evidence and diagnostic logs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-14T16:23:28Z",
+          "completed_at": "2026-12-14T16:23:28Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-14T16:23:28Z",
+          "completed_at": "2026-12-14T16:23:30Z"
+        },
+        {
+          "name": "Stop this job's disposable containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-14T16:23:30Z",
+          "completed_at": "2026-12-14T16:23:51Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-14T16:23:51Z",
+          "completed_at": "2026-12-14T16:23:51Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-14T16:23:51Z",
+          "completed_at": "2026-12-14T16:23:51Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-14T16:23:51Z",
+          "completed_at": "2026-12-14T16:23:51Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/markov404/mentor-pipeline-lab/check-runs/151805976639",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000115,
+      "runner_name": "GitHub Actions 1000000115",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}
