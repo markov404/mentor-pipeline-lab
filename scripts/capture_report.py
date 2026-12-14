@@ -16,6 +16,9 @@ pages = {
     'smoke-negative.png': 'https://github.com/markov404/mentor-pipeline-lab/actions/runs/49331639476',
     'smoke-restored.png': 'https://github.com/markov404/mentor-pipeline-lab/actions/runs/49332509214',
     'full-cycle.png': 'https://github.com/markov404/mentor-pipeline-lab/actions/runs/49332711522',
+    'workflows.png': 'https://github.com/markov404/mentor-pipeline-lab/tree/main/.github/workflows',
+    'trivy-policy.png': 'https://github.com/markov404/mentor-pipeline-lab/blob/main/.trivyignore',
+    'deploy-compose.png': 'https://github.com/markov404/mentor-pipeline-lab/blob/main/docker-compose.deploy.yml',
 }
 out=Path('report-captures')
 out.mkdir(exist_ok=True)
